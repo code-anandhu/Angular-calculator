@@ -1,0 +1,54 @@
+<div class="container mx-auto px-6 py-10">
+  <h2 class="text-3xl font-bold text-center mb-8">Loan EMI Calculator</h2>
+
+  <!-- Input Form -->
+  <div class="max-w-lg mx-auto bg-gray-500 shadow-lg rounded-lg p-6">
+    <div class="mb-4">
+      <label class="block font-medium mb-2">Loan Amount (₹)</label>
+      <input
+        type="number"
+        [(ngModel)]="loanAmount"
+        class="w-full border rounded px-3 py-2"
+        placeholder="Enter loan amount"
+      />
+    </div>
+
+    <div class="mb-4">
+      <label class="block font-medium mb-2">Interest Rate (%)</label>
+      <input
+        type="number"
+        [(ngModel)]="interestRate"
+        class="w-full border rounded px-3 py-2"
+        placeholder="Enter annual interest rate"
+      />
+    </div>
+
+    <div class="mb-4">
+      <label class="block font-medium mb-2">Months</label>
+      <input
+        type="number"
+        [(ngModel)]="tenure"
+        class="w-full border rounded px-3 py-2"
+        placeholder="Enter tenure in months"
+      />
+    </div>
+
+    <button
+      (click)="calculateEMI()"
+      class="w-full bg-red-500 hover:bg-red-400 text-black font-semibold py-3 rounded-lg transition"
+    >
+      Calculate EMI
+    </button>
+  </div>
+
+  <!-- Results -->
+  <div
+    *ngIf="calculated"
+    class="max-w-lg mx-auto mt-6 bg-gray-100 shadow-md rounded-lg p-6 text-center"
+  >
+    <h3 class="text-xl font-bold mb-4">Results</h3>
+    <p class="mb-2">Monthly EMI: <span class="font-semibold">₹{{ emi | number: '1.0-2' }}</span></p>
+    <p class="mb-2">Total Payment: <span class="font-semibold">₹{{ totalPayment | number:'1.0-2' }}</span></p>
+    <p>Total Interest: <span class="font-semibold">₹{{ totalInterest | number:'1.0-2' }}</span></p>
+  </div>
+</div>

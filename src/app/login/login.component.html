@@ -1,0 +1,22 @@
+<div class="flex items-center justify-center min-h-screen bg-gray-100">
+  <div class="bg-white shadow-lg rounded-lg p-6 w-full max-w-md">
+    <h3 class="text-2xl font-bold text-gray-800 text-center mb-4">Login</h3>
+
+    <!-- Angular form -->
+    <form (ngSubmit)="onLogin()" #loginForm="ngForm" class="space-y-4">
+
+      <!-- Email -->
+      <input type="email" name="email" [(ngModel)]="email" placeholder="Email"
+        class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-gray-500" required>
+
+      <!-- Password -->
+      <input type="password" name="password" [(ngModel)]="password" placeholder="Password"
+        class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-gray-500" required>
+
+      <!-- Submit -->
+      <button type="submit" class="w-full bg-gray-800 text-white py-2 rounded-lg hover:bg-gray-900">
+        Login
+      </button>
+    </form>
+  </div>
+</div>
